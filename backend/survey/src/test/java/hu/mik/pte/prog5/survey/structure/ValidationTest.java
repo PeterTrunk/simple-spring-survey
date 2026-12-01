@@ -1,7 +1,7 @@
 package hu.mik.pte.prog5.survey.structure;
 
 import hu.mik.pte.prog5.survey.common.FieldError;
-import hu.mik.pte.prog5.survey.common.ValidationException;
+import hu.mik.pte.prog5.survey.common.exception.ValidationException;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.json.JsonMapper;

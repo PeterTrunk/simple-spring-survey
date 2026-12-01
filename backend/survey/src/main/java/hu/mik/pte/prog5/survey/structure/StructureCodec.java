@@ -1,6 +1,6 @@
 package hu.mik.pte.prog5.survey.structure;
 
-import hu.mik.pte.prog5.survey.common.ValidationException;
+import hu.mik.pte.prog5.survey.common.exception.ValidationException;
 import org.springframework.stereotype.Component;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.json.JsonMapper;

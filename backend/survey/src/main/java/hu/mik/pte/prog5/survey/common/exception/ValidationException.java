@@ -1,4 +1,6 @@
-package hu.mik.pte.prog5.survey.common;
+package hu.mik.pte.prog5.survey.common.exception;
+
+import hu.mik.pte.prog5.survey.common.FieldError;
 
 import java.util.List;
 
