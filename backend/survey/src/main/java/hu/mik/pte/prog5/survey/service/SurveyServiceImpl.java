@@ -25,6 +25,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class SurveyServiceImpl implements SurveyService {
 
+    // TODO: Swagger API dokumentáció, órai még nincs fent és források kétesek.
+
     // Ne legyen benne a félreérthető karakter: 0/o vagy 1/l/i
     // Ha végül VPS-en hosztolom akkor demo is lehet belőle (vizsgán), ott (is) jó ha nincs félreértés ebből.
     private static final String CODE_ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789";
