@@ -1,4 +1,4 @@
-package hu.mik.pte.prog5.survey.common;
+package hu.mik.pte.prog5.survey.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
