@@ -1,6 +1,6 @@
 package hu.mik.pte.prog5.survey.service;
 
-import hu.mik.pte.prog5.survey.auth.AppUser;
+import hu.mik.pte.prog5.survey.entity.AppUser;
 import hu.mik.pte.prog5.survey.common.exception.NotFoundException;
 import hu.mik.pte.prog5.survey.common.exception.ValidationException;
 import hu.mik.pte.prog5.survey.dto.SurveyRequestDto;

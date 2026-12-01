@@ -1,4 +1,4 @@
-package hu.mik.pte.prog5.survey.auth;
+package hu.mik.pte.prog5.survey.entity;
 
 import jakarta.persistence.*;
 

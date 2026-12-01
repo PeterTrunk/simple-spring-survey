@@ -1,9 +1,9 @@
 package hu.mik.pte.prog5.survey.controller;
 
-import hu.mik.pte.prog5.survey.auth.CurrentUser;
 import hu.mik.pte.prog5.survey.dto.SurveyRequestDto;
 import hu.mik.pte.prog5.survey.dto.SurveySummaryDto;
 import hu.mik.pte.prog5.survey.dto.SurveyViewDto;
+import hu.mik.pte.prog5.survey.service.CurrentUserService;
 import hu.mik.pte.prog5.survey.service.SurveyService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -29,50 +29,50 @@ public class SurveyController {
     public record EnabledRequest(@NotNull Boolean enabled) {}
 
     private final SurveyService service;
-    private final CurrentUser currentUser;
+    private final CurrentUserService currentUserService;
 
-    public SurveyController(SurveyService service, CurrentUser currentUser) {
+    public SurveyController(SurveyService service, CurrentUserService currentUserService) {
         this.service = service;
-        this.currentUser = currentUser;
+        this.currentUserService = currentUserService;
     }
 
     @GetMapping
     List<SurveySummaryDto> mine(@AuthenticationPrincipal Jwt jwt) {
-        return service.listMine(currentUser.resolve(jwt));
+        return service.listMine(currentUserService.resolve(jwt));
     }
 
     @PostMapping
     ResponseEntity<SurveyViewDto> create(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody SurveyRequestDto req) {
-        SurveyViewDto view = service.create(currentUser.resolve(jwt), req);
+        SurveyViewDto view = service.create(currentUserService.resolve(jwt), req);
         return ResponseEntity.created(URI.create("/api/surveys/" + view.id())).body(view);
     }
 
     @GetMapping("/{id}")
     SurveyViewDto get(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
-        return service.get(currentUser.resolve(jwt), id);
+        return service.get(currentUserService.resolve(jwt), id);
     }
 
     @PutMapping("/{id}")
     SurveyViewDto update(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id,
             @Valid @RequestBody SurveyRequestDto req) {
-        return service.update(currentUser.resolve(jwt), id, req);
+        return service.update(currentUserService.resolve(jwt), id, req);
     }
 
     @PatchMapping("/{id}/enabled")
     SurveyViewDto setEnabled(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id,
             @Valid @RequestBody EnabledRequest req) {
-        return service.setEnabled(currentUser.resolve(jwt), id, req.enabled());
+        return service.setEnabled(currentUserService.resolve(jwt), id, req.enabled());
     }
 
     @PostMapping("/{id}/duplicate")
     ResponseEntity<SurveyViewDto> duplicate(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
-        SurveyViewDto view = service.duplicate(currentUser.resolve(jwt), id);
+        SurveyViewDto view = service.duplicate(currentUserService.resolve(jwt), id);
         return ResponseEntity.created(URI.create("/api/surveys/" + view.id())).body(view);
     }
 
     @DeleteMapping("/{id}")
     ResponseEntity<Void> delete(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
-        service.delete(currentUser.resolve(jwt), id);
+        service.delete(currentUserService.resolve(jwt), id);
         return ResponseEntity.noContent().build();
     }
 }

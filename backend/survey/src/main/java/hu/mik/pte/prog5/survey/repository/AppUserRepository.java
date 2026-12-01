@@ -1,5 +1,6 @@
-package hu.mik.pte.prog5.survey.auth;
+package hu.mik.pte.prog5.survey.repository;
 
+import hu.mik.pte.prog5.survey.entity.AppUser;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

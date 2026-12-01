@@ -1,6 +1,5 @@
 package hu.mik.pte.prog5.survey.entity;
 
-import hu.mik.pte.prog5.survey.auth.AppUser;
 import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
