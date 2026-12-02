@@ -39,6 +39,9 @@ public class ResponseController {
     @ApiResponse(responseCode = "404",
                  description = "Not found or not owned by the user",
                  content = @Content(mediaType = PROBLEM, schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "200",
+                 description = "OK",
+                 useReturnTypeSchema = true)
     @GetMapping("/api/surveys/{id}/responses")
     List<ResponseDetailDto> forOwner(@AuthenticationPrincipal Jwt jwt,
                                      @Parameter(description = "Survey id") @PathVariable Long id) {
@@ -57,6 +60,9 @@ public class ResponseController {
     @ApiResponse(responseCode = "404",
                  description = "Not found or not the user's response",
                  content = @Content(mediaType = PROBLEM, schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "200",
+                 description = "OK",
+                 useReturnTypeSchema = true)
     @GetMapping("/api/responses/mine/{id}")
     ResponseDetailDto mineDetail(@AuthenticationPrincipal Jwt jwt,
                                  @Parameter(description = "Response id") @PathVariable Long id) {

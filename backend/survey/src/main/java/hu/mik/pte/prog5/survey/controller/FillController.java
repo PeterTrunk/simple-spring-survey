@@ -45,6 +45,9 @@ public class FillController {
     @ApiResponse(responseCode = "404",
                  description = "No survey with this code",
                  content = @Content(mediaType = PROBLEM, schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "200",
+                 description = "OK",
+                 useReturnTypeSchema = true)
     @PostMapping("/access")
     FillSurveyDto access(@AuthenticationPrincipal Jwt jwt,
                          @Parameter(description = "Share code", example = "k7m2pq9xra") @PathVariable String code,
@@ -69,6 +72,9 @@ public class FillController {
     @ApiResponse(responseCode = "409",
                  description = "The survey is disabled, expired or full",
                  content = @Content(mediaType = PROBLEM, schema = @Schema(implementation = ProblemDetail.class)))
+    @ApiResponse(responseCode = "200",
+                 description = "OK",
+                 useReturnTypeSchema = true)
     @PutMapping("/response")
     SubmitResultDto submit(@AuthenticationPrincipal Jwt jwt,
                            @Parameter(description = "Share code", example = "k7m2pq9xra") @PathVariable String code,

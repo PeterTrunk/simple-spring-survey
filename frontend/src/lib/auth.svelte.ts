@@ -3,7 +3,7 @@ import {
     PUBLIC_KEYCLOAK_URL,
     PUBLIC_KEYCLOAK_REALM,
     PUBLIC_KEYCLOAK_CLIENT
-} from '$env/static/public';
+} from '$app/env/public';
 
 const keycloak = new Keycloak({
     url: PUBLIC_KEYCLOAK_URL,
