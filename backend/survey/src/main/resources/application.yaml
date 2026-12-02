@@ -19,3 +19,17 @@ spring:
   jackson:
     deserialization:
       fail-on-null-for-primitives: false
+
+springdoc:
+  override-with-generic-response: false
+  oAuthFlow:
+    authorizationUrl: ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/auth
+    tokenUrl: ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/token
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    oauth:
+      client-id: sss-frontend
+      use-pkce-with-authorization-code-grant: true
+      scopes: openid
